@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apprendre l'Anglais — Ressources complètes</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Poppins',system-ui,sans-serif;background:#07070f;display:flex;flex-direction:column;align-items:center;padding:28px 16px;}
+
+/* ─── Download button ─── */
+.dl-btn{margin-bottom:18px;padding:10px 30px;background:#3C3489;color:#CECBF6;border:1px solid #7F77DD;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;font-family:inherit;transition:background .2s;}
+.dl-btn:hover{background:#4e44b0;}
+.dl-btn:disabled{opacity:.5;cursor:not-allowed;}
+
+/* ─── Poster ─── */
+#poster{width:980px;background:#0c0c1a;border-radius:22px;overflow:hidden;border:1px solid #1a1a35;}
+
+/* ─── HEADER ─── */
+.hdr{background:linear-gradient(135deg,#140e40 0%,#0c1535 55%,#091428 100%);padding:34px 44px 28px;border-bottom:1px solid #1a2248;position:relative;overflow:hidden;}
+.hdr::before{content:'';position:absolute;top:-80px;right:-80px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(100,80,210,.18) 0%,transparent 70%);}
+.hdr-top{display:flex;align-items:center;gap:16px;margin-bottom:8px;}
+.flag{font-size:44px;line-height:1;}
+.hdr h1{font-size:32px;font-weight:700;color:#fff;letter-spacing:-.5px;}
+.hdr h1 span{color:#8b84f0;}
+.hdr-sub{font-size:13px;color:#6a7aa0;margin-bottom:16px;}
+.hdr-badges{display:flex;gap:8px;flex-wrap:wrap;}
+.hbadge{padding:5px 14px;border-radius:20px;font-size:12px;font-weight:600;}
+
+/* ─── Section label ─── */
+.sec{font-size:11px;font-weight:600;letter-spacing:.12em;color:#3a3a5a;text-transform:uppercase;padding:22px 44px 10px;display:flex;align-items:center;gap:12px;}
+.sec::after{content:'';flex:1;height:1px;background:#181830;}
+
+.divider{height:1px;background:linear-gradient(to right,transparent,#1a1a38,transparent);margin:4px 44px 0;}
+
+/* ─── TIMELINE ─── */
+.timeline{padding:6px 44px 20px;}
+.tl-item{display:flex;gap:0;margin-bottom:12px;}
+.tl-left{width:150px;flex-shrink:0;padding-right:20px;text-align:right;padding-top:4px;}
+.tl-lvl{font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:700;}
+.tl-time{font-size:11px;color:#4a5a7a;margin-top:2px;}
+.tl-effort{font-size:10px;color:#333350;margin-top:1px;}
+.tl-spine{width:34px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;}
+.tl-dot{width:13px;height:13px;border-radius:50%;border:2px solid;background:#0c0c1a;flex-shrink:0;margin-top:5px;z-index:2;}
+.tl-line{width:2px;flex:1;min-height:14px;margin-top:2px;}
+.tl-right{flex:1;}
+.tl-card{border-radius:10px;padding:10px 14px;border:1px solid;}
+.tl-card-title{font-size:13px;font-weight:600;margin-bottom:8px;}
+.tl-tags{display:flex;flex-wrap:wrap;gap:5px;}
+.tag{padding:3px 10px;border-radius:5px;font-size:11px;font-weight:500;font-family:'JetBrains Mono',monospace;}
+
+/* level color sets */
+.l1 .tl-lvl,.l1 .tl-dot{color:#5DCAA5;border-color:#5DCAA5;}
+.l1 .tl-line{background:linear-gradient(to bottom,#5DCAA5,#378ADD);}
+.l1 .tl-card{background:rgba(29,158,117,.07);border-color:rgba(93,202,165,.2);}
+.l1 .tl-card-title{color:#5DCAA5;}
+.l1 .tag{background:rgba(93,202,165,.1);color:#9FE1CB;border:1px solid rgba(93,202,165,.2);}
+
+.l2 .tl-lvl,.l2 .tl-dot{color:#378ADD;border-color:#378ADD;}
+.l2 .tl-line{background:linear-gradient(to bottom,#378ADD,#7F77DD);}
+.l2 .tl-card{background:rgba(55,138,221,.07);border-color:rgba(55,138,221,.2);}
+.l2 .tl-card-title{color:#85B7EB;}
+.l2 .tag{background:rgba(55,138,221,.1);color:#B5D4F4;border:1px solid rgba(55,138,221,.2);}
+
+.l3 .tl-lvl,.l3 .tl-dot{color:#AFA9EC;border-color:#7F77DD;}
+.l3 .tl-line{background:linear-gradient(to bottom,#7F77DD,#534AB7);}
+.l3 .tl-card{background:rgba(127,119,221,.07);border-color:rgba(127,119,221,.2);}
+.l3 .tl-card-title{color:#AFA9EC;}
+.l3 .tag{background:rgba(127,119,221,.1);color:#CECBF6;border:1px solid rgba(127,119,221,.2);}
+
+.l4 .tl-lvl,.l4 .tl-dot{color:#FAC775;border-color:#EF9F27;}
+.l4 .tl-card{background:rgba(239,159,39,.07);border-color:rgba(239,159,39,.2);}
+.l4 .tl-card-title{color:#FAC775;}
+.l4 .tag{background:rgba(239,159,39,.1);color:#FAEEDA;border:1px solid rgba(239,159,39,.2);}
+
+/* ─── AXES GRID ─── */
+.axes-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:4px 44px 24px;}
+.axis-card{border-radius:14px;overflow:hidden;border:1px solid;}
+.axis-head{padding:12px 16px;display:flex;align-items:center;gap:10px;}
+.axis-icon{font-size:20px;}
+.axis-name{font-size:15px;font-weight:700;}
+.axis-body{padding:10px 0 6px;}
+.res-row{display:flex;align-items:flex-start;gap:0;padding:5px 16px;border-radius:6px;transition:background .15s;cursor:default;}
+.res-row:hover{background:rgba(255,255,255,.03);}
+.res-dot{font-size:12px;flex-shrink:0;margin-top:1px;width:22px;}
+.res-dash{color:#2a2a45;font-size:13px;flex-shrink:0;margin-right:6px;margin-top:1px;}
+.res-name{font-size:13px;font-weight:500;flex-shrink:0;}
+.res-sep{font-size:11px;color:#2a2a45;margin:0 6px;flex-shrink:0;}
+.res-desc{font-size:11px;color:#4a5070;line-height:1.5;}
+
+/* Axis colors */
+.ax-reading .axis-card{border-color:rgba(55,138,221,.25);}
+.ax-reading .axis-head{background:rgba(55,138,221,.12);}
+.ax-reading .axis-name{color:#85B7EB;}
+.ax-reading .res-name{color:#B5D4F4;}
+.ax-reading .res-row:hover{background:rgba(55,138,221,.06);}
+
+.ax-listening .axis-card{border-color:rgba(93,202,165,.25);}
+.ax-listening .axis-head{background:rgba(93,202,165,.1);}
+.ax-listening .axis-name{color:#5DCAA5;}
+.ax-listening .res-name{color:#9FE1CB;}
+.ax-listening .res-row:hover{background:rgba(93,202,165,.06);}
+
+.ax-speaking .axis-card{border-color:rgba(127,119,221,.25);}
+.ax-speaking .axis-head{background:rgba(127,119,221,.1);}
+.ax-speaking .axis-name{color:#AFA9EC;}
+.ax-speaking .res-name{color:#CECBF6;}
+.ax-speaking .res-row:hover{background:rgba(127,119,221,.06);}
+
+.ax-vocab .axis-card{border-color:rgba(239,159,39,.25);}
+.ax-vocab .axis-head{background:rgba(239,159,39,.1);}
+.ax-vocab .axis-name{color:#FAC775;}
+.ax-vocab .res-name{color:#FAEEDA;}
+.ax-vocab .res-row:hover{background:rgba(239,159,39,.06);}
+
+.ax-writing .axis-card{border-color:rgba(216,90,48,.25);}
+.ax-writing .axis-head{background:rgba(216,90,48,.1);}
+.ax-writing .axis-name{color:#F0997B;}
+.ax-writing .res-name{color:#F5C4B3;}
+.ax-writing .res-row:hover{background:rgba(216,90,48,.06);}
+
+/* Wide card for writing (full width) */
+.ax-writing{grid-column:1 / -1;}
+.ax-writing .axis-body{display:grid;grid-template-columns:1fr 1fr;}
+
+/* ─── ROUTINE ─── */
+.routine{padding:0 44px 24px;}
+.routine-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.rday{background:#0f0f22;border:1px solid #181836;border-radius:12px;padding:14px 16px;}
+.rday-title{font-size:12px;font-weight:600;color:#534AB7;margin-bottom:10px;font-family:'JetBrains Mono',monospace;letter-spacing:.04em;}
+.ritem{display:flex;align-items:flex-start;gap:8px;font-size:12px;color:#4a5275;margin-bottom:6px;line-height:1.4;}
+.rdot{width:5px;height:5px;border-radius:50%;background:#3C3489;flex-shrink:0;margin-top:5px;}
+
+/* ─── FOOTER ─── */
+.footer{background:#08081a;border-top:1px solid #121230;padding:20px 44px;display:flex;align-items:center;justify-content:space-between;}
+.fstat{text-align:center;}
+.fn{font-size:26px;font-weight:700;font-family:'JetBrains Mono',monospace;}
+.fl{font-size:10px;color:#2a2a45;text-transform:uppercase;letter-spacing:.08em;margin-top:2px;}
+.farr{font-size:22px;color:#1e2048;}
+.ftip{background:rgba(83,74,183,.14);border:1px solid rgba(83,74,183,.3);border-radius:10px;padding:12px 16px;max-width:360px;}
+.ftip-t{font-size:12px;color:#7a7aaa;line-height:1.7;}
+.ftip-t strong{color:#AFA9EC;}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+
+<button class="dl-btn" id="dl-btn" onclick="dl()">📥 Télécharger en PNG</button>
+
+<div id="poster">
+
+<!-- ══ HEADER ══ -->
+<div class="hdr">
+  <div class="hdr-top"><span class="flag">🇬🇧</span><h1>Apprendre <span>l'Anglais</span></h1></div>
+  <p class="hdr-sub">Ressources complètes — 5 axes fondamentaux — Parcours A2 → C1</p>
+  <div class="hdr-badges">
+    <span class="hbadge" style="background:rgba(60,52,137,.4);color:#CECBF6;border:1px solid rgba(127,119,221,.4)">A2 → C1 en 18–30 mois</span>
+    <span class="hbadge" style="background:rgba(12,68,124,.4);color:#B5D4F4;border:1px solid rgba(55,138,221,.4)">1h à 2h par jour</span>
+    <span class="hbadge" style="background:rgba(90,50,5,.4);color:#FAC775;border:1px solid rgba(239,159,39,.4)">Objectif B2 prioritaire</span>
+    <span class="hbadge" style="background:rgba(216,90,48,.15);color:#F0997B;border:1px solid rgba(216,90,48,.35)">IA comme outil d'écriture</span>
+  </div>
+</div>
+
+<!-- ══ TIMELINE ══ -->
+<div class="sec">Progression par niveaux</div>
+<div class="timeline">
+
+  <div class="tl-item l1">
+    <div class="tl-left"><div class="tl-lvl">A2 → B1</div><div class="tl-time">4–6 mois</div><div class="tl-effort">1h / jour</div></div>
+    <div class="tl-spine"><div class="tl-dot"></div><div class="tl-line"></div></div>
+    <div class="tl-right"><div class="tl-card">
+      <div class="tl-card-title">Fondations — Grammaire & Vocabulaire de base</div>
+      <div class="tl-tags">
+        <span class="tag">Present / Past / Perfect</span><span class="tag">Modaux</span><span class="tag">Oxford 3000</span>
+        <span class="tag">Murphy Élémentaire</span><span class="tag">VOA Learning</span><span class="tag">Duolingo + Anki</span>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="tl-item l2">
+    <div class="tl-left"><div class="tl-lvl">B1 → B2</div><div class="tl-time">5–8 mois</div><div class="tl-effort">1h30 / jour</div></div>
+    <div class="tl-spine"><div class="tl-dot"></div><div class="tl-line"></div></div>
+    <div class="tl-right"><div class="tl-card">
+      <div class="tl-card-title">Autonomie académique — Objectif principal ✓</div>
+      <div class="tl-tags">
+        <span class="tag">Conditionnels 0/1/2/3</span><span class="tag">Passif</span><span class="tag">AWL 570 mots</span>
+        <span class="tag">Murphy Intermédiaire</span><span class="tag">Wikipedia EN</span><span class="tag">BBC Science</span>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="tl-item l3">
+    <div class="tl-left"><div class="tl-lvl">B2 → C1</div><div class="tl-time">6–9 mois</div><div class="tl-effort">1h30 / jour</div></div>
+    <div class="tl-spine"><div class="tl-dot"></div><div class="tl-line"></div></div>
+    <div class="tl-right"><div class="tl-card">
+      <div class="tl-card-title">Maîtrise académique — Manuels & Cours universitaires</div>
+      <div class="tl-tags">
+        <span class="tag">Anglais scientifique</span><span class="tag">MIT OCW</span><span class="tag">Coursera</span>
+        <span class="tag">Hewings Avancé</span><span class="tag">Essais académiques</span><span class="tag">IELTS Prep</span>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="tl-item l4">
+    <div class="tl-left"><div class="tl-lvl">C1 → C2</div><div class="tl-time">6–12 mois</div><div class="tl-effort">2h / jour</div></div>
+    <div class="tl-spine"><div class="tl-dot"></div></div>
+    <div class="tl-right"><div class="tl-card">
+      <div class="tl-card-title">Excellence — Rédaction & Conférences scientifiques</div>
+      <div class="tl-tags">
+        <span class="tag">IELTS 7+</span><span class="tag">TOEFL 100+</span><span class="tag">Cambridge CAE</span>
+        <span class="tag">Nature / Science</span><span class="tag">Bilingue actif</span>
+      </div>
+    </div></div>
+  </div>
+
+</div>
+<div class="divider"></div>
+
+<!-- ══ AXES ══ -->
+<div class="sec">Ressources par axe</div>
+<div class="axes-grid">
+
+  <!-- Reading -->
+  <div class="ax-reading">
+    <div class="axis-card">
+      <div class="axis-head"><span class="axis-icon">📖</span><span class="axis-name">Reading — Lecture</span></div>
+      <div class="axis-body">
+        <div class="res-row"><span class="res-dot">🟢</span><span class="res-dash">—</span><span class="res-name">Oxford Bookworms Library</span><span class="res-sep">·</span><span class="res-desc">Romans simplifiés graduels — niveaux 1 à 6</span></div>
+        <div class="res-row"><span class="res-dot">🟢</span><span class="res-dash">—</span><span class="res-name">Simple English Wikipedia</span><span class="res-sep">·</span><span class="res-desc">Articles en anglais simplifié et accessible</span></div>
+        <div class="res-row"><span class="res-dot">🔵</span><span class="res-dash">—</span><span class="res-name">BBC News</span><span class="res-sep">·</span><span class="res-desc">Articles courts, style clair et journalistique</span></div>
+        <div class="res-row"><span class="res-dot">🔵</span><span class="res-dash">—</span><span class="res-name">Scientific American</span><span class="res-sep">·</span><span class="res-desc">Vulgarisation scientifique excellente</span></div>
+        <div class="res-row"><span class="res-dot">🟡</span><span class="res-dash">—</span><span class="res-name">The Economist</span><span class="res-sep">·</span><span class="res-desc">Anglais riche, précis et soutenu</span></div>
+        <div class="res-row"><span class="res-dot">🟡</span><span class="res-dash">—</span><span class="res-name">Nature / Science</span><span class="res-sep">·</span><span class="res-desc">Articles scientifiques académiques (abstracts)</span></div>
+        <div class="res-row"><span class="res-dot">🔴</span><span class="res-dash">—</span><span class="res-name">Project Gutenberg</span><span class="res-sep">·</span><span class="res-desc">Littérature classique complète — gratuit</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Listening -->
+  <div class="ax-listening">
+    <div class="axis-card">
+      <div class="axis-head"><span class="axis-icon">🎧</span><span class="axis-name">Listening — Écoute</span></div>
+      <div class="axis-body">
+        <div class="res-row"><span class="res-dot">🟢</span><span class="res-dash">—</span><span class="res-name">VOA Learning English</span><span class="res-sep">·</span><span class="res-desc">Débit lent, vocabulaire contrôlé — parfait A2</span></div>
+        <div class="res-row"><span class="res-dot">🟢</span><span class="res-dash">—</span><span class="res-name">BBC 6 Minute English</span><span class="res-sep">·</span><span class="res-desc">Podcast court — transcription disponible</span></div>
+        <div class="res-row"><span class="res-dot">🔵</span><span class="res-dash">—</span><span class="res-name">TED-Ed (YouTube)</span><span class="res-sep">·</span><span class="res-desc">Sujets éducatifs, sous-titres EN disponibles</span></div>
+        <div class="res-row"><span class="res-dot">🔵</span><span class="res-dash">—</span><span class="res-name">English with Lucy</span><span class="res-sep">·</span><span class="res-desc">Accent britannique clair, très pédagogique</span></div>
+        <div class="res-row"><span class="res-dot">🟡</span><span class="res-dash">—</span><span class="res-name">TED Talks</span><span class="res-sep">·</span><span class="res-desc">Débit naturel, sujets variés et intellectuels</span></div>
+        <div class="res-row"><span class="res-dot">🟡</span><span class="res-dash">—</span><span class="res-name">Documentaires Netflix EN</span><span class="res-sep">·</span><span class="res-desc">BBC Earth, National Geographic — langue claire</span></div>
+        <div class="res-row"><span class="res-dot">🔴</span><span class="res-dash">—</span><span class="res-name">Lex Fridman Podcast</span><span class="res-sep">·</span><span class="res-desc">Conversations longues avec scientifiques</span></div>
+        <div class="res-row"><span class="res-dot">🔴</span><span class="res-dash">—</span><span class="res-name">MIT OpenCourseWare</span><span class="res-sep">·</span><span class="res-desc">Cours universitaires réels en anglais</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Speaking -->
+  <div class="ax-speaking">
+    <div class="axis-card">
+      <div class="axis-head"><span class="axis-icon">🗣️</span><span class="axis-name">Speaking — Expression orale</span></div>
+      <div class="axis-body">
+        <div class="res-row"><span class="res-dot">🟢</span><span class="res-dash">—</span><span class="res-name">italki.com</span><span class="res-sep">·</span><span class="res-desc">Tuteurs natifs à petit prix — guidé</span></div>
+        <div class="res-row"><span class="res-dot">🟢</span><span class="res-dash">—</span><span class="res-name">Tandem App</span><span class="res-sep">·</span><span class="res-desc">Échange linguistique avec natifs</span></div>
+        <div class="res-row"><span class="res-dot">🔵</span><span class="res-dash">—</span><span class="res-name">Speeko App</span><span class="res-sep">·</span><span class="res-desc">Exercices de prise de parole structurés</span></div>
+        <div class="res-row"><span class="res-dot">🔵</span><span class="res-dash">—</span><span class="res-name">Reddit r/language_exchange</span><span class="res-sep">·</span><span class="res-desc">Partenaires de conversation gratuits</span></div>
+        <div class="res-row"><span class="res-dot">🟡</span><span class="res-dash">—</span><span class="res-name">Cambly</span><span class="res-sep">·</span><span class="res-desc">Conversation avec natifs à la demande</span></div>
+        <div class="res-row"><span class="res-dot">🟡</span><span class="res-dash">—</span><span class="res-name">Toastmasters (en ligne)</span><span class="res-sep">·</span><span class="res-desc">Club de prise de parole en public</span></div>
+        <div class="res-row"><span class="res-dot">🔴</span><span class="res-dash">—</span><span class="res-name">Shadowing TED Talks</span><span class="res-sep">·</span><span class="res-desc">Répéter en simultané pour rythme et intonation</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vocabulary -->
+  <div class="ax-vocab">
+    <div class="axis-card">
+      <div class="axis-head"><span class="axis-icon">📝</span><span class="axis-name">Vocabulary — Vocabulaire</span></div>
+      <div class="axis-body">
+        <div class="res-row"><span class="res-dot">🟢</span><span class="res-dash">—</span><span class="res-name">Anki + English 3000</span><span class="res-sep">·</span><span class="res-desc">Répétition espacée — 20 mots/jour</span></div>
+        <div class="res-row"><span class="res-dot">🟢</span><span class="res-dash">—</span><span class="res-name">Vocabulary.com</span><span class="res-sep">·</span><span class="res-desc">Apprentissage adaptatif par contexte</span></div>
+        <div class="res-row"><span class="res-dot">🔵</span><span class="res-dash">—</span><span class="res-name">Quizlet — AWL</span><span class="res-sep">·</span><span class="res-desc">570 mots académiques essentiels</span></div>
+        <div class="res-row"><span class="res-dot">🔵</span><span class="res-dash">—</span><span class="res-name">Vocabulary in Use</span><span class="res-sep">·</span><span class="res-desc">Série Cambridge par thèmes — B1 et B2</span></div>
+        <div class="res-row"><span class="res-dot">🟡</span><span class="res-dash">—</span><span class="res-name">Merriam-Webster</span><span class="res-sep">·</span><span class="res-desc">Word of the Day — 1 mot avancé + exemples</span></div>
+        <div class="res-row"><span class="res-dot">🟡</span><span class="res-dash">—</span><span class="res-name">English Collocations in Use</span><span class="res-sep">·</span><span class="res-desc">Associations naturelles — absolument crucial</span></div>
+        <div class="res-row"><span class="res-dot">🔴</span><span class="res-dash">—</span><span class="res-name">Oxford Learner's Dictionary</span><span class="res-sep">·</span><span class="res-desc">Définitions EN + exemples d'usage réel</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Writing — full width -->
+  <div class="ax-writing">
+    <div class="axis-card">
+      <div class="axis-head"><span class="axis-icon">✍️</span><span class="axis-name">Writing — Écriture &amp; IA</span></div>
+      <div class="axis-body">
+        <div class="res-row"><span class="res-dot">🟢</span><span class="res-dash">—</span><span class="res-name">Grammarly</span><span class="res-sep">·</span><span class="res-desc">Correction automatique en temps réel</span></div>
+        <div class="res-row"><span class="res-dot">🟢</span><span class="res-dash">—</span><span class="res-name">Claude — correction expliquée</span><span class="res-sep">·</span><span class="res-desc">Écrire 5 phrases → correction + explication de chaque erreur</span></div>
+        <div class="res-row"><span class="res-dot">🔵</span><span class="res-dash">—</span><span class="res-name">DeepL Write</span><span class="res-sep">·</span><span class="res-desc">Reformulation naturelle de phrases maladroites</span></div>
+        <div class="res-row"><span class="res-dot">🔵</span><span class="res-dash">—</span><span class="res-name">Claude — 3 styles</span><span class="res-sep">·</span><span class="res-desc">Reformuler en informel / formel / académique</span></div>
+        <div class="res-row"><span class="res-dot">🟡</span><span class="res-dash">—</span><span class="res-name">LanguageTool</span><span class="res-sep">·</span><span class="res-desc">Analyse style, registre et fluidité avancée</span></div>
+        <div class="res-row"><span class="res-dot">🟡</span><span class="res-dash">—</span><span class="res-name">Claude — feedback essais</span><span class="res-sep">·</span><span class="res-desc">Soumettre un texte complet pour analyse détaillée</span></div>
+        <div class="res-row"><span class="res-dot">🔴</span><span class="res-dash">—</span><span class="res-name">Claude — rédaction scientifique</span><span class="res-sep">·</span><span class="res-desc">Abstracts, introductions, articles académiques en anglais</span></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+<div class="divider"></div>
+
+<!-- ══ ROUTINE ══ -->
+<div class="sec">Routine hebdomadaire recommandée</div>
+<div class="routine">
+  <div class="routine-grid">
+    <div class="rday">
+      <div class="rday-title">☀️ LUN / MER / VEN</div>
+      <div class="ritem"><span class="rdot"></span>20 min — Anki (vocabulaire)</div>
+      <div class="ritem"><span class="rdot"></span>20 min — Lecture BBC ou Scientific American</div>
+      <div class="ritem"><span class="rdot"></span>20 min — BBC Learning English (écoute)</div>
+    </div>
+    <div class="rday">
+      <div class="rday-title">🌤 MAR / JEU</div>
+      <div class="ritem"><span class="rdot"></span>30 min — Murphy (grammaire)</div>
+      <div class="ritem"><span class="rdot"></span>20 min — VOA ou TED-Ed (compréhension)</div>
+      <div class="ritem"><span class="rdot"></span>10 min — Écrire 10 lignes → Claude feedback</div>
+    </div>
+    <div class="rday">
+      <div class="rday-title">🌙 SAM / DIM</div>
+      <div class="ritem"><span class="rdot"></span>Samedi — 45 min conversation italki/Tandem</div>
+      <div class="ritem"><span class="rdot"></span>Dimanche — 1h film/série Netflix EN</div>
+      <div class="ritem"><span class="rdot"></span>Dimanche — résumé écrit du film → Claude</div>
+    </div>
+  </div>
+</div>
+<div class="divider"></div>
+
+<!-- ══ FOOTER ══ -->
+<div class="footer">
+  <div class="fstat"><div class="fn" style="color:#5DCAA5">A2</div><div class="fl">Niveau départ</div></div>
+  <div class="farr">→</div>
+  <div class="fstat"><div class="fn" style="color:#378ADD">B2</div><div class="fl">Objectif 9–14 mois</div></div>
+  <div class="farr">→</div>
+  <div class="fstat"><div class="fn" style="color:#AFA9EC">C1</div><div class="fl">Maîtrise académique</div></div>
+  <div class="farr">→</div>
+  <div class="fstat"><div class="fn" style="color:#FAC775">C2</div><div class="fl">Excellence bilingue</div></div>
+  <div class="ftip">
+    <div class="ftip-t"><strong>Conseil clé :</strong> Le vocabulaire nourrit les 4 autres axes. <strong>15 min/jour sur Anki</strong> est le meilleur retour sur investissement de tout votre parcours anglais. 🎯</div>
+  </div>
+</div>
+
+</div><!-- end poster -->
+
+<script>
+function dl(){
+  const btn=document.getElementById('dl-btn');
+  btn.disabled=true; btn.textContent='⏳ Génération...';
+  document.querySelectorAll('.res-row').forEach(r=>r.style.background='');
+  setTimeout(()=>{
+    html2canvas(document.getElementById('poster'),{
+      backgroundColor:'#0c0c1a',scale:2,useCORS:true,logging:false
+    }).then(c=>{
+      const a=document.createElement('a');
+      a.download='anglais_ressources_completes.png';
+      a.href=c.toDataURL('image/png');
+      a.click();
+      btn.disabled=false; btn.textContent='📥 Télécharger en PNG';
+    });
+  },200);
+}
+</script>
+</body>
+</html>
